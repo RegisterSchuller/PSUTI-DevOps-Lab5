@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Рейтинг артистов · Казань</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <strong><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#6241cf"/><path d="M9 17v5m5-11v16m5-20v24m5-18v12m5-9v6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Казанские события</strong>
+  <span>Аналитика бронирований</span>
+</div></header>
+<main class="wrap">
+  <h1>Рейтинг артистов</h1>
+  <p>Выручка и доля каждого артиста за период бронирования</p>
+  <form>
+    <label>С<input type="date" id="from" min="1900-01-01" max="9999-12-30" required></label>
+    <label>По включительно<input type="date" id="to" min="1900-01-01" max="9999-12-30" required></label>
+    <button id="run">Построить рейтинг</button>
+    <button type="button" id="sample">Пример периода</button>
+  </form>
+  <p role="status" id="state"></p>
+  <section id="result" hidden>
+    <div class="stats">
+      <div class="hero">Общая выручка<strong id="total"></strong><small id="range"></small></div>
+      <div>Бронирования<strong id="count"></strong><small>Только подтверждённые</small></div>
+      <div>Продано билетов<strong id="tickets"></strong><small id="artists"></small></div>
+    </div>
+    <section class="panel">
+      <div class="top"><h2>По выручке</h2><input type="search" id="search" placeholder="Найти артиста" aria-label="Найти артиста"></div>
+      <table>
+        <thead><tr><th>№</th><th>Артист</th><th class="extra">Билеты</th><th>Выручка</th><th>Доля</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty" hidden>Артистов с таким именем нет.</p>
+    </section>
+    <p class="note">Доля = выручка артиста ÷ общая выручка × 100 %. Поиск сохраняет доли и места в полном рейтинге. При нулевой выручке указано 0 %.</p>
+  </section>
+  <footer>Даты бронирования по Москве (UTC+3) · <a href="/docs" target="_blank" rel="noopener">Документация API</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+name: Verify variant 37
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/rating.test.mjs
+      - run: docker compose up -d
+      - run: |
+          curl -fsS --retry 8 --retry-all-errors http://127.0.0.1:8080/health/ready
+          node tests/docker.mjs
+      - name: Check browser
+        run: |
+          google-chrome --headless --disable-gpu --virtual-time-budget=8000 --dump-dom http://127.0.0.1:8080/ > /tmp/result.html
+          grep -q '<tbody><tr>' /tmp/result.html
+      - if: failure()
+        run: docker compose logs --tail=60
+      - if: always()
+        run: docker compose down
